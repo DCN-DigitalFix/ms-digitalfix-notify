@@ -38,7 +38,7 @@ public class DlqMonitor {
 
     private final Map<String, AtomicLong> conteo = new ConcurrentHashMap<>();
 
-    @RabbitListener(queues = {
+    @RabbitListener(containerFactory = "dlqContainerFactory", queues = {
             "${digitalfix.rabbit.flujos.email.dlq}",
             "${digitalfix.rabbit.flujos.dispatch.dlq}",
             "${digitalfix.rabbit.flujos.report.dlq}"
